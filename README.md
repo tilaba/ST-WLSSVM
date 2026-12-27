@@ -9,7 +9,8 @@ Lightweight, artifact-robust continuous joint-angle regression from surface elec
 ## Repository Contents
 
 - `benchmark_st_wlssvm.py`: Implementation of ST-WLSSVM and baselines evaluated on the 12-subject **EMG-Robot-Dataset** (`https://github.com/ndahn/EMG-Robot-Dataset`).
-- `results/st_wlssvm_results.json`: Reproducible 8-model benchmark & ablation summary (single-threaded $B=1$ latency under `OPENBLAS_NUM_THREADS=1`).
+- `benchmark_robustness.py`: Fair causal EMA smoothing ($\alpha_f = 0.25$) and training-target outlier spike robustness ($\rho \in \{0\%, 5\%, 10\%, 15\%\}$) across all 8 models with exact paired Wilcoxon tests.
+- `results/st_wlssvm_results.json` & `results/module1_semg_robustness.json`: Reproducible 8-model benchmark, ablation, and outlier-robustness summaries.
 - `requirements.txt`: Minimal Python dependencies (`numpy`, `pycairo`).
 
 ## Quick Start
@@ -18,6 +19,7 @@ Lightweight, artifact-robust continuous joint-angle regression from surface elec
 git clone https://github.com/ndahn/EMG-Robot-Dataset.git emg_robot_dataset
 pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 benchmark_st_wlssvm.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 benchmark_robustness.py
 ```
 
 ## Benchmark & Ablation Summary ($n = 12$, Causal 70/30 Split, Single-Thread $B=1$)
