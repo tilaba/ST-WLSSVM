@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+emg_robot_dataset/
+outputs/
+*.pdf
+*.png
